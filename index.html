@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- SEO Meta Tags -->
+    <title>FAKEOUT - Social Deduction Party Game</title>
+    <meta name="description" content="Play FAKEOUT, the ultimate cyber-themed multiplayer social deduction game. Host real-time lobbies or play local Pass-and-Play. Find the imposter. Trust no one.">
+    <meta name="keywords" content="FAKEOUT, imposter game, social deduction, multiplayer game, party game, undercover, spyfall, serverless game, PWA">
+    <meta name="author" content="Antigravity Team">
+    
+    <!-- PWA Settings -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#ff1f44">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="./assets/images/mascot.png">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="FAKEOUT - Cyber Social Deduction Game">
+    <meta property="og:description" content="Play with friends online or locally. Catch the imposter before they blend in. Fast and serverless WebRTC.">
+    <meta property="og:image" content="./assets/images/mascot.png">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <!-- Liquid Background Blobs -->
+    <div class="liquid-bg-container">
+        <div class="liquid-blob blob-1"></div>
+        <div class="liquid-blob blob-2"></div>
+        <div class="liquid-blob blob-3"></div>
+    </div>
+
+    <!-- Background Ambient Scanlines -->
+    <div class="scanlines-overlay"></div>
+
+    <div class="app-container">
+        
+        <!-- TOP NAVIGATION & CONTROLS -->
+        <header class="top-nav-bar" role="banner">
+            <div class="header-left-wrap">
+                <button id="btn-global-home" class="icon-btn-square hidden" title="Return to Home" aria-label="Return to Home"><i class="fas fa-home"></i></button>
+                <div id="header-logo" class="header-logo-wrap">
+                    <img src="./assets/images/mascot.png" class="header-logo-icon" alt="Mascot">
+                    <span class="header-logo-text">FAKE<span>OUT</span></span>
+                </div>
+            </div>
+            <div class="header-actions-wrap">
+                <button id="btn-help" class="icon-btn-square" title="How to Play" aria-label="How to Play"><i class="fas fa-question"></i></button>
+                <button id="btn-sound-toggle" class="icon-btn-square" title="Toggle Sound" aria-label="Toggle Sound"><i class="fas fa-volume-up"></i></button>
+                <button id="btn-settings" class="icon-btn-square" title="Settings" aria-label="Settings"><i class="fas fa-cog"></i></button>
+            </div>
+        </header>
+
+        <main id="main-content" role="main">
+
+            <!-- 0. WELCOMING INTRO / SPLASH SCREEN -->
+            <section id="screen-intro" class="intro-screen-wrapper">
+                <div class="intro-hero-logo">
+                    <div class="intro-glowing-ring"></div>
+                    <img src="./assets/images/mascot.png" class="intro-logo-img" alt="FAKEOUT Logo">
+                </div>
+                <h1 class="intro-title">FAKE<span>OUT</span></h1>
+                <div class="intro-decryption-box">
+                    <span id="intro-loading-text" class="loading-label">DECRYPTING SYSTEM COMMS...</span>
+                    <div class="loading-bar-wrap">
+                        <div id="intro-loading-progress" class="loading-bar-fill"></div>
+                    </div>
+                </div>
+                <button id="btn-enter-system" class="btn btn-primary btn-enter-system hidden" aria-label="Enter Game System">ENTER SYSTEM</button>
+            </section>
+
+            <!-- 1. HOME SCREEN -->
+            <section id="screen-home" class="homepage-wrapper hidden">
+                <div class="home-hero-banner">
+                    <div class="hero-mascot-wrapper">
+                        <div class="hero-glowing-ring"></div>
+                        <img src="./assets/images/mascot.png" class="hero-mascot-img" alt="FAKEOUT Hooded Agent">
+                    </div>
+                    <h1 id="logo-main" class="logo-title-huge">FAKE<span>OUT</span></h1>
+                    <div class="logo-subtitle">FIND THE IMPOSTER. <span>TRUST NO ONE.</span></div>
+                </div>
+
+                <div class="home-buttons-panel">
+                    <button id="btn-go-local" class="action-card-btn" aria-label="Pass and Play Mode">
+                        <div class="action-card-left">
+                            <div class="action-card-icon-box">
+                                <i class="fas fa-users text-red"></i>
+                            </div>
+                            <div class="action-card-text">
+                                <span class="action-card-title">OFFLINE MATCH</span>
+                                <span class="action-card-desc">Play locally with friends on the same device</span>
+                            </div>
+                        </div>
+                        <div class="action-card-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </button>
+
+                    <button id="btn-go-multiplayer" class="action-card-btn" aria-label="Online Multiplayer Mode">
+                        <div class="action-card-left">
+                            <div class="action-card-icon-box">
+                                <i class="fas fa-sign-in-alt text-red"></i>
+                            </div>
+                            <div class="action-card-text">
+                                <span class="action-card-title">MULTIPLAYER</span>
+                                <span class="action-card-desc">Connect and play with friends online</span>
+                            </div>
+                        </div>
+                        <div class="action-card-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="home-features-row">
+                    <div class="feature-item-card">
+                        <i class="fas fa-users"></i>
+                        <span class="feature-item-title">MULTIPLAYER</span>
+                        <span class="feature-item-desc">Play with friends from anywhere</span>
+                    </div>
+                    <div class="feature-item-card">
+                        <i class="fas fa-mask"></i>
+                        <span class="feature-item-title">ONE IMPOSTER</span>
+                        <span class="feature-item-desc">Find the fake one before it's too late</span>
+                    </div>
+                    <div class="feature-item-card">
+                        <i class="fas fa-comment-dots"></i>
+                        <span class="feature-item-title">DISCUSS</span>
+                        <span class="feature-item-desc">Talk, guess and eliminate suspects</span>
+                    </div>
+                    <div class="feature-item-card">
+                        <i class="fas fa-trophy"></i>
+                        <span class="feature-item-title">WIN TOGETHER</span>
+                        <span class="feature-item-desc">Catch the imposter and win the game</span>
+                    </div>
+                </div>
+
+                <footer class="home-premium-footer">
+                    <div class="footer-left-col">
+                        <span class="follow-us-label">FOLLOW US</span>
+                        <div class="footer-socials-row">
+                            <a href="https://discord.gg/TvU4VvsJvn" target="_blank" rel="noopener noreferrer" class="social-icon-btn discord" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                            <a href="https://www.instagram.com/plaglo?igsh=a2VlejluNTUzMGhi" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-right-col">
+                        <div class="footer-links-row">
+                            <a href="#privacy">Privacy Policy</a>
+                            <span class="dot-sep">•</span>
+                            <a href="#terms">Terms of Service</a>
+                            <span class="dot-sep">•</span>
+                            <a href="#contact">Contact Us</a>
+                        </div>
+                        <div class="footer-copyright-text">© 2024 FAKEOUT. All rights reserved.</div>
+                    </div>
+                </footer>
+            </section>
+
+            <!-- 2. SETTINGS SCREEN -->
+            <section id="screen-settings" class="screen-wrapper hidden">
+                <div class="screen-header">
+                    <h2><span>SETTINGS</span> ENGINE</h2>
+                    <button id="btn-close-settings" class="icon-btn" aria-label="Close Settings"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div class="form-group">
+                    <label for="input-profile-nickname">Player Profile Name</label>
+                    <input type="text" id="input-profile-nickname" class="input-cyber" placeholder="Enter nickname">
+                </div>
+
+                <div class="form-group mt-4">
+                    <label>Create Custom Category</label>
+                    <form id="form-custom-category" class="custom-cat-creator">
+                        <input type="text" id="input-custom-cat-name" class="input-cyber mb-2" placeholder="Category Name (e.g. Anime)" required style="margin-bottom: 8px;">
+                        <div class="row-inline">
+                            <input type="text" id="input-custom-cat-words" class="input-cyber flex-grow" placeholder="Word1, Word2, Word3 (Min 5 words)" required>
+                            <button type="submit" class="btn btn-primary btn-icon-add" aria-label="Add custom category"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="form-group mt-4">
+                    <label>Manage Custom Categories</label>
+                    <div id="custom-categories-list" class="custom-cats-list">
+                        <!-- Rendered in app.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. HELP SCREEN -->
+            <section id="screen-help" class="screen-wrapper hidden">
+                <div class="screen-header">
+                    <h2><span>HOW TO</span> PLAY</h2>
+                    <button id="btn-close-help" class="icon-btn" aria-label="Close Help"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div class="help-content-panel" style="line-height: 1.6; max-height: 520px; overflow-y: auto; padding-right: 5px;">
+                    <div class="help-section" style="margin-bottom: 20px;">
+                        <h3 class="text-red-glow" style="font-family: var(--font-cyber); font-size: 1.2rem; margin-bottom: 8px;"><i class="fas fa-info-circle mr-2"></i>THE RULES</h3>
+                        <p class="text-muted" style="font-size: 0.9rem;">
+                            FAKEOUT is a party game of lies, deception, and trust. 
+                            Among your group of Agents, one or more players are designated as the **Imposters**.
+                        </p>
+                    </div>
+
+                    <div class="help-section" style="margin-bottom: 20px;">
+                        <h3 class="text-cyan-glow" style="font-family: var(--font-cyber); font-size: 1.2rem; margin-bottom: 8px;"><i class="fas fa-shield-alt mr-2"></i>THE AGENTS</h3>
+                        <p class="text-muted" style="font-size: 0.9rem;">
+                            All Agents receive the same secret word (e.g. "PIZZA"). 
+                            You must give single-word descriptions that prove you know the word without making it too obvious!
+                        </p>
+                    </div>
+
+                    <div class="help-section" style="margin-bottom: 20px;">
+                        <h3 class="text-red-glow" style="font-family: var(--font-cyber); font-size: 1.2rem; margin-bottom: 8px;"><i class="fas fa-mask mr-2"></i>THE IMPOSTERS</h3>
+                        <p class="text-muted" style="font-size: 0.9rem;">
+                            Imposters get no word! Their screen displays **"YOU ARE THE IMPOSTER"**. 
+                            Listen to others' descriptions, guess what the secret word might be, and bluff your way in!
+                        </p>
+                    </div>
+
+                    <div class="help-section">
+                        <h3 class="text-gold" style="font-family: var(--font-cyber); font-size: 1.2rem; margin-bottom: 8px;"><i class="fas fa-vote-yea mr-2"></i>VOTING & VICTORY</h3>
+                        <p class="text-muted" style="font-size: 0.9rem;">
+                            After discussing, players vote on who they think the Imposter is. 
+                            - **Agents Win** if they successfully vote out the Imposters.
+                            - **Imposters Win** if they survive the vote or frame an Agent.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. OFFLINE SETUP SCREEN -->
+            <section id="screen-local-setup" class="screen-wrapper hidden">
+                <div class="screen-header">
+                    <h2><span>PASS & PLAY</span> CONFIG</h2>
+                    <button class="icon-btn btn-close-to-home" onclick="location.reload()" aria-label="Go Home"><i class="fas fa-home"></i></button>
+                </div>
+
+                <div class="local-setup-grid">
+                    <div class="setup-grid-left">
+                        <div class="form-group">
+                            <label for="input-local-player-name">Add Players (Min 3)</label>
+                            <div class="row-inline">
+                                <input type="text" id="input-local-player-name" class="input-cyber flex-grow" placeholder="Player Name">
+                                <button id="btn-add-local-player" class="btn btn-primary btn-icon-add" aria-label="Add Player"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Active Players List</label>
+                            <ul id="local-players-list" class="list-panel">
+                                <!-- Rendered in app.js -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="setup-grid-right">
+                        <div class="form-group">
+                            <label for="select-local-category">Word Category</label>
+                            <select id="select-local-category" class="input-cyber select-cyber">
+                                <!-- Rendered in app.js -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Number of Imposters</label>
+                            <div class="slider-wrap">
+                                <input type="range" id="slider-local-imposters" class="slider-cyber" min="1" max="3" value="1">
+                                <span id="local-imposters-count" class="metric-badge">1</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group switch-wrap">
+                            <label for="toggle-local-timer">Discussion Timer</label>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle-local-timer" checked>
+                                <span class="slider-switch"></span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="select-local-duration">Timer Duration</label>
+                            <select id="select-local-duration" class="input-cyber select-cyber">
+                                <option value="30">30 Seconds</option>
+                                <option value="60" selected>60 Seconds</option>
+                                <option value="90">90 Seconds</option>
+                                <option value="120">2 Minutes</option>
+                                <option value="180">3 Minutes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-start-local-game" class="btn btn-primary mt-4" style="width: 100%;">START OPERATIONS</button>
+            </section>
+
+            <!-- 5. ONLINE MULTIPLAYER SETUP SCREEN -->
+            <section id="screen-multiplayer-setup" class="screen-wrapper hidden">
+                <div class="screen-header">
+                    <h2><span>MULTIPLAYER</span> COMMS</h2>
+                    <button class="icon-btn btn-close-to-home" onclick="location.reload()" aria-label="Go Home"><i class="fas fa-home"></i></button>
+                </div>
+
+                <!-- Single Nickname Input at Top -->
+                <div class="form-group single-nickname-group" style="max-width: 420px; margin: 0 auto 20px auto; width: 100%;">
+                    <label for="input-multiplayer-nickname">Your Nickname</label>
+                    <input type="text" id="input-multiplayer-nickname" class="input-cyber" placeholder="Enter nickname">
+                </div>
+
+                <div class="multiplayer-mode-sections">
+                    <!-- Host room panel -->
+                    <div class="setup-block">
+                        <h3 class="text-cyan-glow mb-2" style="font-family: var(--font-cyber); font-size: 1.15rem; margin-bottom: 12px; text-transform: uppercase;">Host Operations</h3>
+                        <p class="text-muted mb-4" style="font-size: 0.85rem; margin-bottom: 20px; min-height: 40px; line-height: 1.4;">Create a new lobby and share the invite code with your friends to play online.</p>
+                        <button id="btn-create-room" class="btn btn-primary" style="width: 100%;">CREATE GAME LOBBY</button>
+                    </div>
+
+                    <div class="divider"><span>OR</span></div>
+
+                    <!-- Join room panel -->
+                    <div class="setup-block">
+                        <h3 class="text-red-glow mb-2" style="font-family: var(--font-cyber); font-size: 1.15rem; margin-bottom: 12px; text-transform: uppercase;">Join Operations</h3>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label for="input-room-code">Room Access Code</label>
+                            <input type="text" id="input-room-code" class="input-cyber text-uppercase" placeholder="6-Letter Code" maxlength="6" style="text-align: center; letter-spacing: 4px; font-family: var(--font-display);">
+                        </div>
+                        <button id="btn-join-room" class="btn btn-secondary" style="width: 100%;">JOIN ACTIVE LOBBY</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. MULTIPLAYER LOBBY SCREEN -->
+            <section id="screen-lobby" class="screen-wrapper hidden">
+                <div class="screen-header">
+                    <h2><span>GAME</span> LOBBY</h2>
+                    <button id="btn-leave-lobby" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.9rem;">LEAVE</button>
+                </div>
+
+                <div class="lobby-code-box">
+                    <p>Invite Code</p>
+                    <h1 id="lobby-code-display">------</h1>
+                </div>
+
+                <div class="form-group">
+                    <label>Agents Online</label>
+                    <div id="lobby-players-list" class="lobby-players-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Host settings controls -->
+                <div id="lobby-host-controls" class="hidden">
+                    <div class="form-group">
+                        <label for="select-lobby-category">Category</label>
+                        <select id="select-lobby-category" class="input-cyber select-cyber">
+                            <!-- Rendered in app.js -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Imposters</label>
+                        <div class="slider-wrap">
+                            <input type="range" id="slider-lobby-imposters" class="slider-cyber" min="1" max="3" value="1">
+                            <span id="lobby-imposters-count" class="metric-badge">1</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group switch-wrap">
+                        <label for="toggle-lobby-timer">Timer</label>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-lobby-timer" checked>
+                            <span class="slider-switch"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="select-lobby-duration">Duration</label>
+                        <select id="select-lobby-duration" class="input-cyber select-cyber">
+                            <option value="30">30 Seconds</option>
+                            <option value="60" selected>60 Seconds</option>
+                            <option value="90">90 Seconds</option>
+                            <option value="120">2 Minutes</option>
+                            <option value="180">3 Minutes</option>
+                        </select>
+                    </div>
+
+                    <button id="btn-start-multiplayer-game" class="btn btn-primary mt-4" style="width: 100%;" disabled>INITIATE ROUND</button>
+                </div>
+
+                <!-- Client status msg -->
+                <div id="lobby-client-status" class="hidden">
+                    <div class="client-lobby-status-msg">WAITING FOR COMMANDER TO START...</div>
+                </div>
+            </section>
+
+            <!-- 7. REVEAL ROLE SCREEN -->
+            <section id="screen-reveal" class="screen-wrapper hidden">
+                <div class="reveal-container">
+                    <h2 id="reveal-instruction" class="reveal-heading">Reveal Identity</h2>
+                    
+                    <!-- 3D Card Flipper -->
+                    <div id="reveal-card" class="reveal-card-wrapper">
+                        <div id="reveal-card-inner" class="reveal-card-inner">
+                            <div id="reveal-card-back" class="reveal-card-face reveal-card-back">
+                                <!-- Back design -->
+                            </div>
+                            <div id="reveal-card-front" class="reveal-card-face reveal-card-front">
+                                <!-- Front design -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="btn-reveal-action" class="btn btn-primary" style="width: 100%; max-width: 320px;">TAP TO REVEAL ROLE</button>
+                </div>
+            </section>
+
+            <!-- 8. DISCUSSION TIMER SCREEN -->
+            <section id="screen-discuss" class="screen-wrapper hidden">
+                <div class="screen-header">
+                    <h2><span>INTERROGATION</span> TIMER</h2>
+                </div>
+
+                <div class="discuss-screen-layout">
+                    <!-- Circular Timer SVG -->
+                    <div class="timer-container">
+                        <svg class="timer-svg" viewBox="0 0 100 100">
+                            <circle class="timer-circle-bg" cx="50" cy="50" r="45"></circle>
+                            <circle id="timer-circle" class="timer-circle-prog" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div id="timer-display" class="timer-text-overlay">60</div>
+                    </div>
+
+                    <div class="discuss-players-wrap">
+                        <h3>Active Suspects</h3>
+                        <div id="discuss-players-list" class="discuss-players-grid">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-skip-discuss" class="btn btn-secondary mt-4" style="width: 100%;">SKIP DISCUSSION</button>
+            </section>
+
+            <!-- 9. VOTING PHASE SCREEN -->
+            <section id="screen-vote" class="screen-wrapper hidden">
+                <div class="screen-header">
+                    <h2><span>VOTING</span> TERMINAL</h2>
+                </div>
+
+                <div class="voting-container">
+                    <h3 id="voter-instructions" class="text-red-glow mb-2" style="font-family: var(--font-cyber); text-align: center; text-transform: uppercase; font-size: 1.15rem; margin-bottom: 20px;">Select Imposter</h3>
+                    
+                    <div id="vote-options-container" class="vote-choices-grid">
+                        <!-- Choices generated in app.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. RESULTS SCREEN -->
+            <section id="screen-results" class="screen-wrapper hidden">
+                <div class="screen-header">
+                    <h2><span>DEBRIEF</span> FILE</h2>
+                </div>
+
+                <div class="results-summary">
+                    <h1 id="results-headline" class="title-large text-red-glow">IMPOSTERS WIN</h1>
+                    <p id="results-announcement" class="winner-desc">The crew failed to eject the imposter.</p>
+                    <div id="results-secret-reveal" class="reveal-secret-tag">The word was: Pizza</div>
+                </div>
+
+                <div class="vote-tallies-wrap">
+                    <h3>Vote Recapitulation</h3>
+                    <div id="vote-tally-container">
+                        <!-- Generated in app.js -->
+                    </div>
+                </div>
+
+                <button id="btn-play-again" class="btn btn-primary" style="width: 100%;">INITIATE NEXT CYCLE</button>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- PeerJS WebRTC API Library CDN -->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    
+    <!-- App Custom Logics -->
+    <script src="./js/categories.js"></script>
+    <script src="./js/sound.js"></script>
+    <script src="./js/game.js"></script>
+    <script src="./js/multiplayer.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>

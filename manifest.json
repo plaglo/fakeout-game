@@ -1,0 +1,19 @@
+{
+  "name": "FAKEOUT - Social Deduction Game",
+  "short_name": "FAKEOUT",
+  "description": "Premium multiplayer social deduction game. Find the imposter. Trust no one.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050508",
+  "theme_color": "#ff1f44",
+  "orientation": "portrait-primary",
+  "categories": ["games", "multiplayer"],
+  "icons": [
+    {
+      "src": "./assets/images/mascot.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
